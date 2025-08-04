@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A.Yazılım | Modern Web Site</title>
+<style>
+  /* Reset ve temel */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #000; /* siyah */
+    color: #fff;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  header {
+    background: #111;
+    padding: 1rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0; left: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.7);
+  }
+  header .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #0d6efd;
+    letter-spacing: 2px;
+  }
+  nav a {
+    margin-left: 2rem;
+    font-weight: 500;
+    color: #eee;
+    transition: color 0.3s ease;
+  }
+  nav a:hover {
+    color: #dc3545;
+  }
+  /* Kahraman bölümü */
+  .hero {
+    background: linear-gradient(135deg, #0d6efd 50%, #111 50%);
+    min-height: 100vh;
+    padding: 6rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+  }
+  .hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .btn {
+    background: #dc3545;
+    color: #fff;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 8px rgba(220,53,69,0.6);
+    user-select: none;
+  }
+  .btn:hover, .btn:focus {
+    background: #b02a37;
+    transform: scale(1.05);
+    outline: none;
+  }
+  /* Hakkımızda bölümü */
+  section.about {
+    background: #fff;
+    color: #111;
+    padding: 4rem 2rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  }
+  section.about h2 {
+    color: #0d6efd;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  section.about p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+  /* Görseller bölümü */
+  .images-section {
+    max-width: 900px;
+    margin: 2rem auto;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .images-section img {
+    max-width: 280px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+  }
+  .images-section img:hover {
+    transform: scale(1.05);
+  }
+  /* Hizmetler bölümü */
+  section.services {
+    background: #f8f9fa;
+    color: #111;
+    padding: 4rem 2rem;
+    max-width: 1000px;
+    margin: 2rem auto;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  }
+  section.services h2 {
+    color: #0d6efd;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .service-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+  }
+  .card {
+    background: #fff;
+    border: 2px solid #dc3545;
+    border-radius: 12px;
+    padding: 1.5rem;
+    width: 280px;
+    box-shadow: 0 6px 10px rgba(220,53,69,0.15);
+    transition: transform 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(220,53,69,0.3);
+  }
+  .card h3 {
+    margin-bottom: 1rem;
+    color: #dc3545;
+  }
+  .card p {
+    font-size: 1rem;
+    color: #333;
+  }
+  /* İletişim bölümü */
+  section.contact {
+    background: #111;
+    color: #eee;
+    padding: 4rem 2rem 6rem;
+    text-align: center;
+    position: relative;
+  }
+  section.contact h2 {
+    color: #0d6efd;
+    margin-bottom: 2rem;
+  }
+  section.contact p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+  section.contact a {
+    color: #dc3545;
+    font-weight: 600;
+  }
+  /* WhatsApp Butonu */
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #25D366;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(37,211,102,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    z-index: 999;
+  }
+  .whatsapp-btn:hover {
+    background: #128C47;
+    transform: scale(1.1);
+  }
+  .whatsapp-btn svg {
+    fill: white;
+    width: 32px;
+    height: 32px;
+  }
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav a {
+      margin-left: 1rem;
+      font-size: 0.9rem;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+    }
+    .service-cards {
+      flex-direction: column;
+      align-items: center;
+    }
+    .card {
+      width: 90%;
+    }
+    .images-section {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">A.Yazılım</div>
+  <nav>
+    <a href="#hero">Anasayfa</a>
+    <a href="#about">Hakkımızda</a>
+    <a href="#services">Hizmetler</a>
+    <a href="#contact">İletişim</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <h1>Yazılımda Gücünüz</h1>
+  <p>Modern, hızlı ve güvenilir çözümlerle yanınızdayız.</p>
+  <button class="btn" onclick="window.location.href='#contact'">Hemen İletişime Geç</button>
+</section>
+
+<section class="about" id="about">
+  <h2>Hakkımızda</h2>
+  <p>
+    A.Yazılım olarak 11 yıldır sektörde yenilikçi ve kaliteli yazılım çözümleri sunuyoruz.<br />
+    Mert Tekno referansımızla müşteri memnuniyetini her zaman ön planda tutuyoruz.
+  </p>
+</section>
+
+<section class="images-section">
+  <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80" alt="Yazılım 1" />
+  <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400&q=80" alt="Yazılım 2" />
+  <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="Yazılım 3" />
+</section>
+
+<section class="services" id="services">
+  <h2>Hizmetlerimiz</h2>
+  <div class="service-cards">
+    <div class="card">
+      <h3>Web Tasarım</h3>
+      <p>Modern ve responsive web siteleri tasarlıyoruz.</p>
+    </div>
+    <div class="card">
+      <h3>Mobil Uygulama</h3>
+      <p>iOS ve Android için hızlı ve kullanıcı dostu uygulamalar geliştiriyoruz.</p>
+    </div>
+    <div class="card">
+      <h3>Yazılım Danışmanlığı</h3>
+      <p>Projelerinize özel yazılım çözümleri ve destek sağlıyoruz.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>İletişim</h2>
+  <p>Telefon: <a href="tel:+905011645967">0501 164 59 67</a></p>
+  <p>Email: <a href="mailto:info@ayazilim.com">info@ayazilim.com</a></p>
+  <p>Adres: Kuşadası, Türkiye</p>
+</section>
+
+<a class="whatsapp-btn" href="https://wa.me/905011645967" target="_blank" aria-label="WhatsApp ile mesaj gönder">
+  <svg viewBox="0 0 24 24" >
+    <path d="M20.52 3.48A11.936 11.936 0 0012 0C5.373 0 0 5.372 0 12c0 2.116.553 4.093 1.516 5.86L0 24l6.313-1.505A11.936 11.936 0 0012 24c6.627 0 12-5.372 12-12 0-3.22-1.253-6.243-3.48-8.52zm-8.032 17.427a9.56 9.56 0 01-4.847-1.41l-.35-.215-3.741.894.9-3.643-.22-.36a9.57 9.57 0 01-1.446-5.3c0-5.293 4.31-9.602 9.602-9.602 2.564 0 4.967.99 6.76 2.785a9.523 9.523 0 012.805 6.776c0 5.293-4.31 9.602-9.602 9.602zm5.39-6.664l-1.607-.742c-.216-.1-.47-.12-.69-.044a3.49 3.49 0 00-1.632 1.01 7.3 7.3 0 01-1.377-1.406 3.343 3.343 0 00-.44-.516 1.175 1.175 0 00-.824-.396c-.28 0-.553.12-.74.326-.386.423-.84 1.02-1.065 1.378-.123.2-.232.42-.353.626-.055.1-.1.205-.135.31-.092.278-.012.574.21.75l.378.31c.283.232 1.01.97 2.133 1.455a3.38 3.38 0 002.01.187 4.078 4.078 0 002.242-1.238 4.56 4.56 0 001.29-2.33c.15-.496-.008-.86-.23-1.012z"/>
+  </svg>
+</a>
+
+</body>
+</html>
